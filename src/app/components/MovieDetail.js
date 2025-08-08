@@ -9,14 +9,20 @@ export default function MovieDetail({ id }) {
   const [movieDetail, setMovieDetail] = useState({});
   const [loading, setLoading] = useState(true);
 
-  const API_URL = ``;
+  const API_URL = `https://api.themoviedb.org/3/movie/${id}?api_key=eb7e3fd7272143562cec959061b5eb32`;
 
   useEffect(() => {
     const fetchMovieDetail = async () => {
-      // 1B. Completar esta función
-      
+      setLoading(true)
+      try {
+        const response = await axios.get(`${API_URL}`)
+        setMovieDetail(response.data)
+        setLoading(false)
+      } catch (error) {
+        console.log(`error: ${error}`)
+      }
     };
-   
+    fetchMovieDetail()
   }, [id]);
   return (
     <>
@@ -26,18 +32,22 @@ export default function MovieDetail({ id }) {
           <div className='col_6  flex justify-center p-10'>
             <div className='relative w-[500px] h-[500px]'>
               <Image
-                src={`https://image.tmdb.org/t/p/original/`}
+                src={`https://image.tmdb.org/t/p/original/${movieDetail.poster_path}`}
                 fill={true}
-                alt={''}
+                alt={movieDetail.title}
               />
             </div>
           </div>
           <div className='col_6 flex flex-col justify-center p-10'>
-            <h1 className='text-2xl font-bold mb-8'>Title</h1>
-            <p className='mb-10'>Overview</p>
+            <h1 className='text-2xl font-bold mb-8'>{movieDetail.title}</h1>
+            <p className='mb-10'>{movieDetail.overview}</p>
             {/* 3 Listado de generos */}
             <ul className='generos mb-10'>
-             
+             {
+              movieDetail.genres.map((genre) => (
+                <li>{genre.name}</li>
+              ))
+              }
             </ul>
 
             <div className='flex gap-5'>
